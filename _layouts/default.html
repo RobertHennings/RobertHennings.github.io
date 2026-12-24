@@ -4,6 +4,11 @@ layout: compress
 
 {% include base_path %}
 
+{% assign show_wx_hero = false %}
+{% if page.url != "/" and page.weather_hero != false %}
+  {% assign show_wx_hero = true %}
+{% endif %}
+
 <!doctype html>
 <html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
   <head>
@@ -16,6 +21,10 @@ layout: compress
     {% include browser-upgrade.html %}
     {% include masthead.html %}
 
+    {% if show_wx_hero %}
+      {% include wx-page-hero.html %}
+    {% endif %}
+
     {{ content }}
 
     <div class="page__footer">
@@ -26,6 +35,11 @@ layout: compress
     </div>
 
     {% include scripts.html %}
+
+    {% if page.url == "/" or show_wx_hero %}
+      <script src="{{ base_path }}/assets/weather/hero-wind-data.js"></script>
+      <script src="{{ base_path }}/assets/weather/hero-wind.js"></script>
+    {% endif %}
 
   </body>
 </html>

@@ -1,6 +1,7 @@
 ---
 layout: default
 permalink: /whatdinonuggetami/quiz/
+weather_hero: false
 ---
 
 <style>

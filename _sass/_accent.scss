@@ -1,0 +1,21 @@
+/* ==========================================================================
+   SITE ACCENT COLOR
+   Applies the central accent_color setting from _config.yml to links,
+   buttons, and interactive highlight colors for light and dark themes.
+   ========================================================================== */
+
+:root {
+  --global-base-color: #{$site-accent-color};
+  --global-link-color: #{$site-accent-color};
+  --global-link-color-hover: #{mix(#000, $site-accent-color, 25%)};
+  --global-link-color-visited: #{mix(#fff, $site-accent-color, 25%)};
+  --global-masthead-link-color-hover: #{$site-accent-color};
+}
+
+html[data-theme="dark"] {
+  --global-base-color: #{$site-accent-color};
+  --global-link-color: #{mix(#fff, $site-accent-color, 50%)};
+  --global-link-color-hover: #{mix(#fff, $site-accent-color, 70%)};
+  --global-link-color-visited: #{mix(#fff, $site-accent-color, 50%)};
+  --global-masthead-link-color-hover: #{mix(#fff, $site-accent-color, 50%)};
+}

@@ -1,6 +1,8 @@
 ---
 permalink: /
+layout: home
 title: "Personal Website of Robert Hennings"
+hero_lead: "Quantitative finance, energy markets and data science."
 author_profile: true
 redirect_from: 
   - /about/

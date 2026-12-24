@@ -155,9 +155,10 @@
 
   img {
     max-width: 175px;
-    border-radius: 50%;
+    border-radius: 12px;
 
     @include breakpoint($large) {
+      border-radius: 20px;
       padding: 5px;
       border: 1px solid var(--global-border-color);
     }

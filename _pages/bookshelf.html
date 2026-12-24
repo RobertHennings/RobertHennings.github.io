@@ -5,73 +5,101 @@ permalink: /bookshelf/
 author_profile: true
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/bookshelf.css' | relative_url }}">
+<link
+  rel="stylesheet"
+  href="{{ '/assets/css/bookshelf.css' | relative_url }}"
+/>
 
-<p>A collection of books I've read. Use the filters and search to explore, or click column headers to sort.</p>
+<p>
+  Inspired by a colleague I met during my internship at the EUREX (Clive
+  D'Souza, have a look at his LinkedIn Profile), here is a collection of books
+  I've read. Use the filters and search to explore, or click column headers to
+  sort.
+</p>
 
 <!-- Filters and Search -->
 <div class="bookshelf-controls">
-    <div class="search-box">
-        <input type="text" id="book-search" placeholder="Search books or authors...">
-    </div>
-    <div class="filter-controls">
-        <select id="category-filter">
-            <option value="">All Categories</option>
-        </select>
-        <select id="year-filter">
-            <option value="">All Years</option>
-        </select>
-        <select id="rating-filter">
-            <option value="">All Ratings</option>
-            <option value="5">5 Stars</option>
-            <option value="4">4+ Stars</option>
-            <option value="3">3+ Stars</option>
-        </select>
-    </div>
+  <div class="search-box">
+    <input
+      type="text"
+      id="book-search"
+      placeholder="Search books or authors..."
+    />
+  </div>
+  <div class="filter-controls">
+    <select id="category-filter">
+      <option value="">All Categories</option>
+    </select>
+    <select id="year-filter">
+      <option value="">All Years</option>
+    </select>
+    <select id="rating-filter">
+      <option value="">All Ratings</option>
+      <option value="5">5 Stars</option>
+      <option value="4">4+ Stars</option>
+      <option value="3">3+ Stars</option>
+    </select>
+  </div>
 </div>
 
 <!-- Books Table -->
 <table id="bookshelf-table" class="bookshelf-table">
-    <thead>
-        <tr>
-            <th data-sort="title" class="sortable">Title <span class="sort-icon">↕</span></th>
-            <th data-sort="author" class="sortable">Author <span class="sort-icon">↕</span></th>
-            <th data-sort="category" class="sortable">Category <span class="sort-icon">↕</span></th>
-            <th data-sort="year_read" class="sortable">Year <span class="sort-icon">↕</span></th>
-            <th data-sort="rating" class="sortable">Rating <span class="sort-icon">↕</span></th>
-        </tr>
-    </thead>
-    <tbody id="books-tbody">
-        {% for book in site.data.books %}
-        <tr class="book-row" data-title="{{ book.title | downcase }}" data-author="{{ book.author | downcase }}"
-            data-category="{{ book.category }}" data-year="{{ book.year_read }}" data-rating="{{ book.rating }}">
-            <td class="book-title-cell">
-                {% if book.goodreads_url %}
-                <a href="{{ book.goodreads_url }}" target="_blank" rel="noopener">{{ book.title }}</a>
-                {% else %}
-                {{ book.title }}
-                {% endif %}
-                {% if book.notes %}
-                <span class="book-notes-icon" title="{{ book.notes }}"></span>
-                {% endif %}
-            </td>
-            <td>{{ book.author }}</td>
-            <td>{{ book.category }}</td>
-            <td>{{ book.year_read }}</td>
-            <td class="rating-cell">{{ book.rating }}/5</td>
-        </tr>
-        {% endfor %}
-    </tbody>
+  <thead>
+    <tr>
+      <th data-sort="title" class="sortable">
+        Title <span class="sort-icon">↕</span>
+      </th>
+      <th data-sort="author" class="sortable">
+        Author <span class="sort-icon">↕</span>
+      </th>
+      <th data-sort="category" class="sortable">
+        Category <span class="sort-icon">↕</span>
+      </th>
+      <th data-sort="year_read" class="sortable">
+        Year <span class="sort-icon">↕</span>
+      </th>
+      <th data-sort="rating" class="sortable">
+        Rating <span class="sort-icon">↕</span>
+      </th>
+    </tr>
+  </thead>
+  <tbody id="books-tbody">
+    {% for book in site.data.books %}
+    <tr
+      class="book-row"
+      data-title="{{ book.title | downcase }}"
+      data-author="{{ book.author | downcase }}"
+      data-category="{{ book.category }}"
+      data-year="{{ book.year_read }}"
+      data-rating="{{ book.rating }}"
+    >
+      <td class="book-title-cell">
+        {% if book.goodreads_url %}
+        <a href="{{ book.goodreads_url }}" target="_blank" rel="noopener"
+          >{{ book.title }}</a
+        >
+        {% else %} {{ book.title }} {% endif %} {% if book.notes %}
+        <span class="book-notes-icon" title="{{ book.notes }}"></span>
+        {% endif %}
+      </td>
+      <td>{{ book.author }}</td>
+      <td>{{ book.category }}</td>
+      <td>{{ book.year_read }}</td>
+      <td class="rating-cell">{{ book.rating }}/5</td>
+    </tr>
+    {% endfor %}
+  </tbody>
 </table>
 
 <!-- No results message -->
-<div id="no-results" class="no-results" style="display: none;">
-    <p>No books match your search criteria.</p>
+<div id="no-results" class="no-results" style="display: none">
+  <p>No books match your search criteria.</p>
 </div>
 
 <!-- Books count -->
 <div class="books-count">
-    Showing <span id="visible-count">{{ site.data.books.size }}</span> of {{ site.data.books.size }} books
+  Showing <span id="visible-count">{{ site.data.books.size }}</span> of {{
+  site.data.books.size }} books
 </div>
 
 <script src="{{ '/assets/js/bookshelf.js' | relative_url }}"></script>

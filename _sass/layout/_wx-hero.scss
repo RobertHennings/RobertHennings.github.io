@@ -1,0 +1,163 @@
+/* ==========================================================================
+   HOMEPAGE WEATHER HERO (ECMWF background animation)
+   ========================================================================== */
+
+.wx-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  min-height: clamp(380px, 52vh, 540px);
+  background-color: var(--global-bg-color);
+  border-bottom: 1px solid var(--global-border-color);
+
+  .wx-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    -webkit-mask-image:
+      linear-gradient(to right, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0.28) 24%, rgba(0, 0, 0, 0.5) 42%, #000 78%),
+      linear-gradient(to bottom, #000 86%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0.28) 24%, rgba(0, 0, 0, 0.5) 42%, #000 78%),
+      linear-gradient(to bottom, #000 86%, transparent);
+    mask-composite: intersect;
+  }
+
+  &__inner {
+    @include container;
+    @include clearfix;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 3.25em 1em 4.5em;
+
+    @include breakpoint($x-large) {
+      max-width: $x-large;
+    }
+  }
+
+  &__content {
+    @include breakpoint($large) {
+      @include span(10 of 12 last);
+      @include prefix(0.5 of 12);
+      @include suffix(2 of 12);
+    }
+  }
+
+  &--page {
+    min-height: clamp(260px, 33vh, 330px);
+
+    .wx-hero__inner {
+      padding-top: 2.5em;
+      padding-bottom: 3.5em;
+    }
+  }
+
+  &__kicker {
+    margin: 0 0 0.75em;
+    color: var(--global-text-color);
+    font-size: 0.78em;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin: 0;
+    max-width: 16em;
+    color: var(--global-text-color);
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+  }
+
+  &__lead {
+    margin: 0;
+    max-width: 32em;
+    color: var(--global-text-color);
+    font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  .wx-note {
+    position: absolute;
+    right: max(1.5em, calc((100vw - #{$x-large}) / 2 + 1.5em));
+    bottom: 1em;
+    z-index: 1;
+    max-width: 42em;
+    margin: 0;
+    color: var(--global-text-color);
+    font-size: 0.72em;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: pre-line;
+    opacity: 0.72;
+    pointer-events: none;
+  }
+}
+
+/*
+ * The academicpages sidebar is fixed over the left column on wide screens.
+ * Keep it opaque above the hero canvas and align the hero copy with the
+ * article column so the two never overlap.
+ */
+.wx-hero ~ #main {
+  .sidebar {
+    @media screen and (min-width: $sidebar-screen-min-width) {
+      background-color: var(--global-bg-color);
+      box-shadow: 16px 0 28px 8px var(--global-bg-color);
+    }
+  }
+}
+
+@media (max-width: 860px) {
+  .wx-hero {
+    min-height: 340px;
+
+    .wx-canvas {
+      opacity: 0.55;
+    }
+
+    &__inner {
+      padding-top: 2.25em;
+      padding-bottom: 2.75em;
+    }
+
+    .wx-note {
+      display: none;
+    }
+
+    &--page {
+      min-height: 220px;
+
+      .wx-hero__inner {
+        padding-top: 1.75em;
+        padding-bottom: 2.25em;
+      }
+
+      .wx-hero__title {
+        font-size: clamp(1.8rem, 8vw, 2.4rem);
+      }
+    }
+  }
+}
+
+@media print {
+  .wx-hero {
+    min-height: 0;
+
+    .wx-canvas,
+    .wx-note {
+      display: none;
+    }
+  }
+}

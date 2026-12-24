@@ -8,12 +8,16 @@
    sorted by the dependencies. Also, the first two lines of the file are required by Jekyll.
  */
 
+/* Central site accent color, configured in _config.yml */
+$site-accent-color: {{ site.accent_color | default: "#9C0A7D" }};
+
 @import
     "vendor/breakpoint/breakpoint",
 
     "themes",
     "theme/{{ site.site_theme | default: 'default' | append: '_light' }}",
     "theme/{{ site.site_theme | default: 'default' | append: '_dark' }}",
+    "accent",
 
     "include/mixins",
     "vendor/susy/susy",
@@ -33,6 +37,7 @@
     "layout/forms",
 
     "layout/page",
+    "layout/wx-hero",
     "layout/archive",
     "layout/sidebar",
     "layout/json_cv",
