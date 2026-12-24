@@ -1,0 +1,51 @@
+name: Update homepage weather animation
+
+on:
+  schedule:
+    # Daily after the latest IFS 00z run is available on ECMWF open data.
+    - cron: "23 8 * * *"
+  workflow_dispatch:
+    inputs:
+      run:
+        description: "Optional ECMWF run to force (YYYYMMDDHH UTC, e.g. 2026122400)"
+        required: false
+        type: string
+
+jobs:
+  update-weather:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install --quiet eccodes numpy pillow requests
+
+      - name: Update ECMWF hero dataset
+        env:
+          FORCED_RUN: ${{ inputs.run }}
+        run: |
+          if [ -n "$FORCED_RUN" ]; then
+            python scripts/update_weather_hero.py --run "$FORCED_RUN"
+          else
+            python scripts/update_weather_hero.py
+          fi
+
+      - name: Commit updated weather data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/weather/hero-wind-data.js
+          if git diff --cached --quiet; then
+            echo "No weather data changes to commit."
+          else
+            git commit -m "Automated update of ECMWF homepage weather data"
+            git push
+          fi

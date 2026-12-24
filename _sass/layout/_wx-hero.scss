@@ -89,8 +89,12 @@
 
   .wx-note {
     position: absolute;
-    right: max(1.5em, calc((100vw - #{$x-large}) / 2 + 1.5em));
+    right: 1.5em;
     bottom: 1em;
+
+    @media (min-width: $x-large) {
+      right: calc((100vw - #{$x-large}) / 2 + 1.5em);
+    }
     z-index: 1;
     max-width: 42em;
     margin: 0;
